@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Karya Ilmiah - SMA Negeri 29 Maluku Tengah</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#4f46e5',
+                            600: '#4338ca',
+                            700: '#3730a3',
+                            800: '#312e81',
+                            900: '#1e1b4b',
+                        },
+                        maluku: {
+                            teal: '#0d9488',
+                            gold: '#d97706',
+                            coral: '#e11d48'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            scroll-behavior: smooth;
+        }
+        /* Animasi transisi antar halaman */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased flex flex-col min-h-screen">
+
+    <!-- Navbar / Header Atas -->
+    <header class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="navigateTo('home')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-maluku-teal flex items-center justify-center text-white shadow-md">
+                    <i data-lucide="book-open-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-slate-900 leading-tight text-sm sm:text-base">Bahasa Indonesia XI</h1>
+                    <p class="text-[11px] font-medium text-brand-600">SMA Negeri 29 Maluku Tengah</p>
+                </div>
+            </div>
+
+            <!-- Menu Navigasi Desktop -->
+            <nav class="hidden lg:flex items-center space-x-1">
+                <button onclick="navigateTo('home')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 transition" data-target="home">Beranda</button>
+                <button onclick="navigateTo('petunjuk')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 transition" data-target="petunjuk">Petunjuk</button>
+                <button onclick="navigateTo('tujuan')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 transition" data-target="tujuan">Tujuan</button>
+                <button onclick="navigateTo('materi')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 transition" data-target="materi">Materi</button>
+                <button onclick="navigateTo('contoh')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 transition" data-target="contoh">Contoh</button>
+                <button onclick="navigateTo('latihan')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-brand-600 hover:bg-brand-50 transition" data-target="latihan">Latihan</button>
+                <button onclick="navigateTo('kuis')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white hover:bg-brand-700 shadow-sm transition ml-2" data-target="kuis">Kuis & Evaluasi</button>
+            </nav>
+
+            <!-- Tombol Menu Mobile -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <button onclick="navigateTo('home'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2"><i data-lucide="home" class="w-4 h-4"></i> Beranda</button>
+            <button onclick="navigateTo('petunjuk'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2"><i data-lucide="help-circle" class="w-4 h-4"></i> Petunjuk Penggunaan</button>
+            <button onclick="navigateTo('tujuan'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2"><i data-lucide="target" class="w-4 h-4"></i> Tujuan Pembelajaran</button>
+            <button onclick="navigateTo('materi'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4"></i> Materi Utama</button>
+            <button onclick="navigateTo('kalimat'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Kalimat Efektif</button>
+            <button onclick="navigateTo('prompt'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4"></i> Prompt Efektif (AI)</button>
+            <button onclick="navigateTo('contoh'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Contoh Karya Ilmiah</button>
+            <button onclick="navigateTo('latihan'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-600 flex items-center gap-2"><i data-lucide="pen-tool" class="w-4 h-4"></i> Latihan Interaktif</button>
+            <button onclick="navigateTo('kuis'); toggleMobileMenu()" class="w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium bg-brand-600 text-white hover:bg-brand-700 flex items-center gap-2 mt-2"><i data-lucide="award" class="w-4 h-4"></i> Kuis & Evaluasi Akhir</button>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- 1. HALAMAN PEMBUKA (BERANDA) -->
+        <section id="page-home" class="page-section active">
+            <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-900 via-brand-800 to-teal-900 text-white shadow-xl">
+                <!-- Dekorasi Latar Belakang -->
+                <div class="absolute top-0 right-0 -mr-20 -mt-20 w-72 h-72 rounded-full bg-white opacity-5 blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-72 h-72 rounded-full bg-teal-400 opacity-10 blur-3xl"></div>
+                
+                <div class="relative z-10 p-6 sm:p-10 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-xs font-medium text-teal-200">
+                            <i data-lucide="school" class="w-4 h-4"></i>
+                            <span>SMA Negeri 29 Maluku Tengah • Kelas XI</span>
+                        </div>
+                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                            Menguasai Seni Menulis <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-teal-300">Karya Ilmiah</span>
+                        </h2>
+                        <p class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed">
+                            Media pembelajaran interaktif Bahasa Indonesia untuk memahami konsep, struktur, kaidah kebahasaan, kalimat efektif, hingga pemanfaatan <em>prompt</em> AI secara cerdas dalam menyusun karya ilmiah sederhana.
+                        </p>
+
+                        <!-- Identitas Guru -->
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-white/10">
+                                <div class="w-10 h-10 rounded-full bg-amber-400/20 text-amber-300 flex items-center justify-center font-bold text-lg">
+                                    <i data-lucide="user-check" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] text-slate-300 uppercase tracking-wider font-semibold">Guru Pengampu</p>
+                                    <p class="text-sm font-bold text-white">Tim Guru Bahasa Indonesia</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-4 py-2.5 rounded-2xl border border-white/10">
+                                <div class="w-10 h-10 rounded-full bg-teal-400/20 text-teal-300 flex items-center justify-center font-bold text-lg">
+                                    <i data-lucide="map-pin" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-[11px] text-slate-300 uppercase tracking-wider font-semibold">Satuan Pendidikan</p>
+                                    <p class="text-sm font-bold text-white">SMAN 29 Maluku Tengah</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 flex flex-wrap gap-3">
+                            <button onclick="navigateTo('materi')" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-sm shadow-lg transition flex items-center gap-2">
+                                <i data-lucide="play" class="w-4 h-4 fill-current"></i> Mulai Belajar
+                            </button>
+                            <button onclick="navigateTo('petunjuk')" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-sm transition flex items-center gap-2">
+                                <i data-lucide="help-circle" class="w-4 h-4"></i> Petunjuk Penggunaan
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ilustrasi SVG Modern -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-sm bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 shadow-2xl">
+                            <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-3">
+                                <div class="flex gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <span class="text-xs font-mono text-teal-200">Karya_Ilmiah.pdf</span>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="h-4 bg-white/30 rounded w-3/4"></div>
+                                <div class="h-2.5 bg-white/20 rounded w-full"></div>
+                                <div class="h-2.5 bg-white/20 rounded w-5/6"></div>
+                                <div class="grid grid-cols-2 gap-3 pt-2">
+                                    <div class="p-3 rounded-xl bg-teal-500/20 border border-teal-400/30 text-center">
+                                        <i data-lucide="file-check" class="w-6 h-6 mx-auto text-teal-300 mb-1"></i>
+                                        <span class="text-[11px] font-medium block">Struktur Baku</span>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-amber-500/20 border border-amber-400/30 text-center">
+                                        <i data-lucide="sparkles" class="w-6 h-6 mx-auto text-amber-300 mb-1"></i>
+                                        <span class="text-[11px] font-medium block">Prompt AI Cerdas</span>
+                                    </div>
+                                </div>
+                                <div class="h-2.5 bg-white/20 rounded w-full mt-2"></div>
+                                <div class="h-2.5 bg-white/20 rounded w-2/3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Akses Cepat Menu Belajar -->
+            <div class="mt-8">
+                <h3 class="font-display text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <i data-lucide="layout-grid" class="w-5 h-5 text-brand-600"></i> Peta Modul Pembelajaran
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div onclick="navigateTo('tujuan')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-500 hover:shadow-md transition group">
+                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="target" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-1">Tujuan Pembelajaran</h4>
+                        <p class="text-xs text-slate-500">Target capaian kompetensi kelas XI.</p>
+                    </div>
+                    <div onclick="navigateTo('materi')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-500 hover:shadow-md transition group">
+                        <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-1">Konsep & Struktur</h4>
+                        <p class="text-xs text-slate-500">Pengertian, ciri, dan sistematika karya ilmiah.</p>
+                    </div>
+                    <div onclick="navigateTo('kalimat')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-500 hover:shadow-md transition group">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-1">Kalimat Efektif</h4>
+                        <p class="text-xs text-slate-500">Perbandingan kalimat efektif & tidak efektif.</p>
+                    </div>
+                    <div onclick="navigateTo('prompt')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-500 hover:shadow-md transition group">
+                        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-1">Prompt Efektif (AI)</h4>
+                        <p class="text-xs text-slate-500">Teknik menyusun perintah AI untuk riset.</p>
+                    </div>
+                    <div onclick="navigateTo('contoh')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-500 hover:shadow-md transition group">
+                        <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="file-text" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-1">Contoh Karya Ilmiah</h4>
+                        <p class="text-xs text-slate-500">Teks utuh bertema kearifan lokal Maluku.</p>
+                    </div>
+                    <div onclick="navigateTo('latihan')" class="cursor-pointer bg-white p-5 rounded-2xl border border-slate-200 hover:border-brand-500 hover:shadow-md transition group">
+                        <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm mb-1">Latihan Interaktif</h4>
+                        <p class="text-xs text-slate-500">Analisis kalimat & prompt secara langsung.</p>
+                    </div>
+                    <div onclick="navigateTo('kuis')" class="cursor-pointer bg-gradient-to-br from-brand-600 to-brand-800 text-white p-5 rounded-2xl shadow-md hover:shadow-lg transition sm:col-span-2 flex items-center justify-between">
+                        <div>
+                            <h4 class="font-bold text-base mb-1 flex items-center gap-2"><i data-lucide="award" class="w-5 h-5 text-amber-300"></i> Kuis Pilihan Ganda & Evaluasi</h4>
+                            <p class="text-xs text-brand-100">Uji pemahamanmu dengan 10 soal & dapatkan skor otomatis beserta umpan balik!</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PETUNJUK PENGGUNAAN -->
+        <section id="page-petunjuk" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center">
+                        <i data-lucide="help-circle" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Petunjuk Penggunaan</h2>
+                        <p class="text-sm text-slate-500">Panduan agar belajar menggunakan media ini menjadi lebih maksimal.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center shrink-0">1</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-1">Pahami Tujuan Pembelajaran</h4>
+                            <p class="text-sm text-slate-600">Buka menu <strong>Tujuan</strong> terlebih dahulu agar kamu mengetahui kompetensi apa saja yang harus dicapai pada bab Karya Ilmiah ini.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center shrink-0">2</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-1">Pelajari Materi Secara Berurutan</h4>
+                            <p class="text-sm text-slate-600">Mulailah dari <strong>Konsep & Struktur</strong>, lalu lanjut ke <strong>Kalimat Efektif</strong> dan <strong>Prompt Efektif (AI)</strong> menggunakan tombol navigasi yang tersedia.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center shrink-0">3</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-1">Amati Contoh Karya Ilmiah</h4>
+                            <p class="text-sm text-slate-600">Perhatikan struktur penulisan dan penggunaan bahasa baku pada menu <strong>Contoh</strong> sebagai referensi sebelum menulis karya ilmiahmu sendiri.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                        <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold flex items-center justify-center shrink-0">4</div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 mb-1">Kerjakan Latihan & Kuis Evaluasi</h4>
+                            <p class="text-sm text-slate-600">Uji kemampuanmu pada menu <strong>Latihan Interaktif</strong>, lalu selesaikan <strong>Kuis & Evaluasi</strong> untuk melihat skor dan umpan balik otomatis.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex items-start gap-3">
+                    <i data-lucide="lightbulb" class="w-6 h-6 text-amber-600 shrink-0 mt-0.5"></i>
+                    <p class="text-sm text-amber-900">
+                        <strong>Tips Belajar:</strong> Aplikasi ini responsif dan dapat dibuka melalui HP, tablet, maupun komputer. Pastikan koneksi internet aktif agar ikon dan tampilan memuat dengan sempurna.
+                    </p>
+                </div>
+
+                <div class="mt-8 flex justify-end">
+                    <button onclick="navigateTo('tujuan')" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center gap-2 transition">
+                        Lanjut ke Tujuan Pembelajaran <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. TUJUAN PEMBELAJARAN -->
+        <section id="page-tujuan" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center">
+                        <i data-lucide="target" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Tujuan Pembelajaran</h2>
+                        <p class="text-sm text-slate-500">Kurikulum Merdeka • Bahasa Indonesia Kelas XI</p>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 mb-6 text-sm sm:text-base">
+                    Setelah mempelajari media interaktif ini, peserta didik SMA Negeri 29 Maluku Tengah diharapkan mampu:
+                </p>
+
+                <div class="space-y-4">
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-blue-50/50 border border-blue-100">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-blue-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Memahami Konsep & Ciri Karya Ilmiah</h4>
+                            <p class="text-sm text-slate-600">Menjelaskan pengertian, fungsi, jenis-jenis, dan sifat keilmiahan suatu tulisan.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-100">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-indigo-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Mengidentifikasi Struktur Karya Ilmiah</h4>
+                            <p class="text-sm text-slate-600">Menentukan bagian-bagian sistematika karya ilmiah mulai dari judul, pendahuluan, metode, pembahasan, simpulan, hingga daftar pustaka.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-emerald-50/50 border border-emerald-100">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-emerald-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Menerapkan Kaidah Kebahasaan & Kalimat Efektif</h4>
+                            <p class="text-sm text-slate-600">Membedakan kalimat efektif dan tidak efektif serta menggunakan ragam bahasa baku, denotatif, dan objektif.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 rounded-2xl bg-amber-50/50 border border-amber-100">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-amber-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm sm:text-base">Menyusun Prompt AI secara Efektif & Etis</h4>
+                            <p class="text-sm text-slate-600">Memanfaatkan teknologi kecerdasan buatan (AI) sebagai asisten riset dan penyuntingan tanpa melakukan plagiarisme.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-between items-center">
+                    <button onclick="navigateTo('petunjuk')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali
+                    </button>
+                    <button onclick="navigateTo('materi')" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm flex items-center gap-2 transition">
+                        Buka Materi Utama <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. MATERI PEMBELAJARAN (KONSEP, STRUKTUR, KAIDAH) -->
+        <section id="page-materi" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                            <i data-lucide="book-open" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-slate-900">Materi Karya Ilmiah</h2>
+                            <p class="text-sm text-slate-500">Pilih tab di bawah untuk mempelajari setiap sub-materi.</p>
+                        </div>
+                    </div>
+                    <!-- Tombol Pintas ke Sub-menu Kalimat & Prompt -->
+                    <div class="flex gap-2">
+                        <button onclick="navigateTo('kalimat')" class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold hover:bg-emerald-100 transition">Kalimat Efektif →</button>
+                        <button onclick="navigateTo('prompt')" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-xs font-semibold hover:bg-amber-100 transition">Prompt Efektif →</button>
+                    </div>
+                </div>
+
+                <!-- Tab Navigasi Materi -->
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <button onclick="switchMateriTab('tab-konsep')" id="btn-tab-konsep" class="materi-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 text-white transition">1. Konsep & Ciri</button>
+                    <button onclick="switchMateriTab('tab-struktur')" id="btn-tab-struktur" class="materi-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">2. Struktur Baku</button>
+                    <button onclick="switchMateriTab('tab-kebahasaan')" id="btn-tab-kebahasaan" class="materi-tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">3. Kaidah Kebahasaan</button>
+                </div>
+
+                <!-- Isi Tab 1: Konsep & Ciri -->
+                <div id="tab-konsep" class="materi-tab-content space-y-6">
+                    <div class="p-5 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                        <h3 class="font-bold text-indigo-900 text-lg mb-2">Apa itu Karya Ilmiah?</h3>
+                        <p class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            <strong>Karya ilmiah</strong> adalah tulisan yang disusun berdasarkan hasil pengamatan, penelitian, atau kajian pustaka mengenai suatu fenomena yang bersifat <strong>faktual, objektif, dan sistematis</strong> dengan menggunakan metode ilmiah serta kaidah bahasa baku.
+                        </p>
+                    </div>
+
+                    <h4 class="font-bold text-slate-900 text-base">Ciri-Ciri Utama Karya Ilmiah:</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                            <i data-lucide="scale" class="w-6 h-6 text-indigo-600 mb-2"></i>
+                            <h5 class="font-bold text-sm mb-1">Objektif</h5>
+                            <p class="text-xs text-slate-600">Berdasarkan fakta dan data nyata, bukan opini pribadi atau perasaan penulis.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                            <i data-lucide="layers" class="w-6 h-6 text-teal-600 mb-2"></i>
+                            <h5 class="font-bold text-sm mb-1">Sistematis</h5>
+                            <p class="text-xs text-slate-600">Disusun secara runtut mengikuti alur baku (pendahuluan hingga simpulan).</p>
+                        </div>
+                        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                            <i data-lucide="brain" class="w-6 h-6 text-amber-600 mb-2"></i>
+                            <h5 class="font-bold text-sm mb-1">Logis</h5>
+                            <p class="text-xs text-slate-600">Penalaran dan kesimpulan dapat diterima oleh akal sehat dan dibuktikan.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50">
+                            <i data-lucide="shield-check" class="w-6 h-6 text-rose-600 mb-2"></i>
+                            <h5 class="font-bold text-sm mb-1">Reproduktif</h5>
+                            <p class="text-xs text-slate-600">Makna yang ditulis dapat dipahami secara tepat sama oleh setiap pembaca.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Isi Tab 2: Struktur -->
+                <div id="tab-struktur" class="materi-tab-content hidden space-y-4">
+                    <p class="text-sm text-slate-600 mb-4">Berikut adalah sistematika umum karya ilmiah bentuk formal/semi-formal yang digunakan di tingkat SMA:</p>
+                    <div class="space-y-3">
+                        <div class="flex gap-4 p-4 rounded-2xl border border-slate-200 items-start">
+                            <span class="px-3 py-1 rounded-lg bg-brand-100 text-brand-700 font-bold text-xs shrink-0">BAGIAN 1</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Judul</h4>
+                                <p class="text-xs text-slate-600">Menggambarkan isi penelitian secara singkat, padat, jelas, dan menarik (maksimal 12–15 kata).</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 rounded-2xl border border-slate-200 items-start">
+                            <span class="px-3 py-1 rounded-lg bg-brand-100 text-brand-700 font-bold text-xs shrink-0">BAGIAN 2</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Pendahuluan</h4>
+                                <p class="text-xs text-slate-600">Berisi Latar Belakang Masalah, Rumusan Masalah (pertanyaan penelitian), Tujuan Penelitian, dan Manfaat Penelitian.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 rounded-2xl border border-slate-200 items-start">
+                            <span class="px-3 py-1 rounded-lg bg-brand-100 text-brand-700 font-bold text-xs shrink-0">BAGIAN 3</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Kerangka Teoritis / Tinjauan Pustaka</h4>
+                                <p class="text-xs text-slate-600">Berisi teori, konsep, atau hasil penelitian terdahulu yang relevan sebagai landasan analisis.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 rounded-2xl border border-slate-200 items-start">
+                            <span class="px-3 py-1 rounded-lg bg-brand-100 text-brand-700 font-bold text-xs shrink-0">BAGIAN 4</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Metodologi Penelitian</h4>
+                                <p class="text-xs text-slate-600">Menjelaskan cara penelitian dilakukan (observasi, wawancara, angket, atau studi pustaka).</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 rounded-2xl border border-slate-200 items-start">
+                            <span class="px-3 py-1 rounded-lg bg-brand-100 text-brand-700 font-bold text-xs shrink-0">BAGIAN 5</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Pembahasan</h4>
+                                <p class="text-xs text-slate-600">Inti karya ilmiah yang menyajikan data temuan lapangan dan menganalisisnya untuk menjawab rumusan masalah.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 rounded-2xl border border-slate-200 items-start">
+                            <span class="px-3 py-1 rounded-lg bg-brand-100 text-brand-700 font-bold text-xs shrink-0">BAGIAN 6</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Simpulan dan Saran</h4>
+                                <p class="text-xs text-slate-600">Rangkuman jawaban atas rumusan masalah serta rekomendasi bagi pihak terkait.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4 p-4 rounded-2xl border border-slate-200 items-start">
+                            <span class="px-3 py-1 rounded-lg bg-brand-100 text-brand-700 font-bold text-xs shrink-0">BAGIAN 7</span>
+                            <div>
+                                <h4 class="font-bold text-slate-900 text-sm">Daftar Pustaka</h4>
+                                <p class="text-xs text-slate-600">Daftar sumber referensi (buku, jurnal, laman resmi) yang dikutip dalam karya ilmiah.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Isi Tab 3: Kaidah Kebahasaan -->
+                <div id="tab-kebahasaan" class="materi-tab-content hidden space-y-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+                            <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="type" class="w-5 h-5 text-brand-600"></i> Ragam Bahasa Baku</h4>
+                            <p class="text-sm text-slate-600">Mengikuti kaidah EYD V dan KBBI. Contoh: menggunakan kata <em>analisis</em> (bukan <em>analisa</em>), <em>praktik</em> (bukan <em>praktek</em>), <em>kualitas</em> (bukan <em>kwalitas</em>).</p>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+                            <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="eye" class="w-5 h-5 text-brand-600"></i> Bermakna Denotatif</h4>
+                            <p class="text-sm text-slate-600">Kata bermakna lugas/sebenarnya, tidak menggunakan kiasan atau majas. Contoh: <em>"Bunga cengkih mengering"</em> (bukan <em>"Bunga cengkih tersenyum"</em>).</p>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+                            <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="user-x" class="w-5 h-5 text-brand-600"></i> Bersifat Impersonal</h4>
+                            <p class="text-sm text-slate-600">Menghindari kata ganti orang pertama (<em>saya, aku, kami</em>). Diganti dengan <em>penulis</em>, <em>peneliti</em>, atau menggunakan kalimat pasif (<em>dilakukan</em>).</p>
+                        </div>
+                        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+                            <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2"><i data-lucide="check-square" class="w-5 h-5 text-brand-600"></i> Menggunakan Kalimat Efektif</h4>
+                            <p class="text-sm text-slate-600">Kalimat singkat, padat, jelas, memiliki struktur S-P minimal, dan tidak bertele-tele atau bermakna ganda (ambigu).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="navigateTo('tujuan')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Tujuan
+                    </button>
+                    <button onclick="navigateTo('kalimat')" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm flex items-center gap-2 transition">
+                        Lanjut: Kalimat Efektif <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. MATERI KALIMAT EFEKTIF & TIDAK EFEKTIF -->
+        <section id="page-kalimat" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <i data-lucide="check-circle-2" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Kalimat Efektif & Tidak Efektif</h2>
+                        <p class="text-sm text-slate-500">Kunci agar karya ilmiah mudah dipahami dan tidak ambigu.</p>
+                    </div>
+                </div>
+
+                <p class="text-sm sm:text-base text-slate-600 mb-6">
+                    <strong>Kalimat efektif</strong> adalah kalimat yang mampu mengungkapkan gagasan secara tepat, hemat kata, logis, dan sesuai kaidah bahasa sehingga dipahami secara tepat oleh pembaca. Berikut perbandingannya:
+                </p>
+
+                <div class="overflow-x-auto rounded-2xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                                <th class="p-4 font-bold">Penyebab</th>
+                                <th class="p-4 font-bold text-rose-700 bg-rose-50/50">❌ Kalimat Tidak Efektif</th>
+                                <th class="p-4 font-bold text-emerald-700 bg-emerald-50/50">✅ Kalimat Efektif</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200">
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-900">Pemborosan Kata (Pleonasme)</td>
+                                <td class="p-4 text-rose-800 bg-rose-50/20"><em>"Para siswa-siswa SMA Negeri 29 sedang melakukan penelitian."</em></td>
+                                <td class="p-4 text-emerald-800 bg-emerald-50/20"><em>"<strong>Para siswa</strong> (atau <strong>Siswa-siswa</strong>) SMA Negeri 29 sedang melakukan penelitian."</em></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-900">Tidak Memiliki Subjek Jelas</td>
+                                <td class="p-4 text-rose-800 bg-rose-50/20"><em>"Bagi semua peserta harap mengisi angket penelitian."</em></td>
+                                <td class="p-4 text-emerald-800 bg-emerald-50/20"><em>"Semua peserta harap mengisi angket penelitian."</em></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-900">Ketidaksejajaran Bentuk</td>
+                                <td class="p-4 text-rose-800 bg-rose-50/20"><em>"Tahap penelitian meliputi pengumpulan data, menganalisis, dan penyimpulan."</em></td>
+                                <td class="p-4 text-emerald-800 bg-emerald-50/20"><em>"Tahap penelitian meliputi <strong>pengumpulan</strong> data, <strong>penganalisisan</strong>, dan <strong>penyimpulan</strong>."</em></td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-semibold text-slate-900">Tidak Logis</td>
+                                <td class="p-4 text-rose-800 bg-rose-50/20"><em>"Waktu dan tempat kami persilakan kepada narasumber."</em></td>
+                                <td class="p-4 text-emerald-800 bg-emerald-50/20"><em>"Kepada narasumber, kami persilakan."</em></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-8 flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="navigateTo('materi')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Materi Utama
+                    </button>
+                    <button onclick="navigateTo('prompt')" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-sm flex items-center gap-2 transition">
+                        Lanjut: Prompt Efektif (AI) <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. MATERI PROMPT EFEKTIF & TIDAK EFEKTIF -->
+        <section id="page-prompt" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                        <i data-lucide="sparkles" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Prompt Efektif & Tidak Efektif (AI)</h2>
+                        <p class="text-sm text-slate-500">Memanfaatkan kecerdasan buatan sebagai asisten belajar karya ilmiah.</p>
+                    </div>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-amber-50 border border-amber-200 mb-6 text-sm text-amber-900 leading-relaxed">
+                    <strong>Apa itu Prompt?</strong> <em>Prompt</em> adalah instruksi atau perintah tertulis yang kita berikan kepada AI (seperti Gemini atau ChatGPT). Semakin jelas, spesifik, dan terstruktur <em>prompt</em> kita, semakin akurat pula bantuan yang diberikan AI. Ingat: gunakan AI untuk <strong>berdiskusi, mencari ide, dan menyunting bahasa</strong>—bukan menyalin mentah-mentah!
+                </div>
+
+                <!-- Formula Prompt Efektif -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+                    <div class="p-4 rounded-2xl bg-slate-900 text-white text-center">
+                        <span class="text-xs text-amber-400 font-bold uppercase tracking-wider">1. Peran (Role)</span>
+                        <p class="text-xs text-slate-300 mt-1">Siapa AI harus bertindak?</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-900 text-white text-center">
+                        <span class="text-xs text-teal-400 font-bold uppercase tracking-wider">2. Tugas (Task)</span>
+                        <p class="text-xs text-slate-300 mt-1">Apa yang harus dilakukan?</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-900 text-white text-center">
+                        <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">3. Konteks (Context)</span>
+                        <p class="text-xs text-slate-300 mt-1">Untuk jenjang/topik apa?</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-slate-900 text-white text-center">
+                        <span class="text-xs text-rose-400 font-bold uppercase tracking-wider">4. Format</span>
+                        <p class="text-xs text-slate-300 mt-1">Bentuk hasil (poin/tabel)?</p>
+                    </div>
+                </div>
+
+                <!-- Perbandingan Prompt -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-5 rounded-2xl border-2 border-rose-200 bg-rose-50/40">
+                        <div class="flex items-center gap-2 text-rose-700 font-bold mb-3">
+                            <i data-lucide="x-circle" class="w-5 h-5"></i> Prompt Tidak Efektif
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-rose-100 text-sm italic text-slate-700 mb-3">
+                            "Buatkan karya ilmiah tentang sampah di pantai."
+                        </div>
+                        <p class="text-xs text-rose-800"><strong>Kekurangan:</strong> Terlalu umum, tidak ada konteks lokasi/jenjang, tidak ada batas struktur, dan berisiko mendorong plagiarisme karena meminta dibuatkan utuh.</p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl border-2 border-emerald-200 bg-emerald-50/40">
+                        <div class="flex items-center gap-2 text-emerald-700 font-bold mb-3">
+                            <i data-lucide="check-circle" class="w-5 h-5"></i> Prompt Efektif
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-emerald-100 text-sm italic text-slate-700 mb-3">
+                            "Bertindaklah sebagai guru Bahasa Indonesia SMA. Berikan 3 ide rumusan masalah untuk karya ilmiah sederhana tentang pengelolaan sampah plastik di pesisir Maluku Tengah. Sajikan dalam bentuk poin singkat beserta alasan pentingnya."
+                        </div>
+                        <p class="text-xs text-emerald-800"><strong>Kelebihan:</strong> Peran jelas, tugas spesifik (ide rumusan masalah), konteks tepat (SMA & Maluku Tengah), dan format keluaran teratur.</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="navigateTo('kalimat')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Kalimat Efektif
+                    </button>
+                    <button onclick="navigateTo('contoh')" class="px-6 py-3 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm flex items-center gap-2 transition">
+                        Lihat Contoh Karya Ilmiah <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONTOH KARYA ILMIAH -->
+        <section id="page-contoh" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center">
+                        <i data-lucide="file-text" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Contoh Karya Ilmiah Sederhana</h2>
+                        <p class="text-sm text-slate-500">Tema: Kearifan Lokal & Lingkungan Maluku Tengah</p>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 font-serif space-y-5 text-slate-800 leading-relaxed max-w-4xl mx-auto shadow-inner">
+                    <div class="text-center border-b border-slate-300 pb-4">
+                        <span class="inline-block px-2.5 py-0.5 bg-purple-100 text-purple-700 font-sans text-[11px] font-bold rounded-full mb-2">JUDUL</span>
+                        <h3 class="text-lg sm:text-xl font-bold uppercase tracking-wide">
+                            Peran Kearifan Lokal Sasi dalam Menjaga Kelestarian Ekosistem Laut di Maluku Tengah
+                        </h3>
+                        <p class="text-xs font-sans text-slate-500 mt-2">Oleh: Peserta Didik Kelas XI SMA Negeri 29 Maluku Tengah</p>
+                    </div>
+
+                    <div>
+                        <span class="inline-block px-2 py-0.5 bg-blue-100 text-blue-700 font-sans text-[10px] font-bold rounded mb-1">1. PENDAHULUAN (LATAR BELAKANG)</span>
+                        <p class="text-sm sm:text-base text-justify">
+                            Maluku Tengah memiliki kekayaan sumber daya laut yang melimpah. Namun, eksploitasi berlebihan dapat mengancam keberlanjutan ekosistem pesisir. Salah satu tradisi masyarakat Maluku yang terbukti efektif menjaga keseimbangan alam adalah <em>sasi</em>. Sasi merupakan larangan adat untuk memanen sumber daya alam tertentu dalam jangka waktu yang telah disepakati bersama.
+                        </p>
+                    </div>
+
+                    <div>
+                        <span class="inline-block px-2 py-0.5 bg-blue-100 text-blue-700 font-sans text-[10px] font-bold rounded mb-1">2. RUMUSAN MASALAH</span>
+                        <p class="text-sm sm:text-base">
+                            Berdasarkan latar belakang tersebut, rumusan masalah dalam karya ilmiah ini adalah: <em>Bagaimana penerapan sasi laut dapat meningkatkan populasi biota laut di pesisir Maluku Tengah?</em>
+                        </p>
+                    </div>
+
+                    <div>
+                        <span class="inline-block px-2 py-0.5 bg-indigo-100 text-indigo-700 font-sans text-[10px] font-bold rounded mb-1">3. PEMBAHASAN</span>
+                        <p class="text-sm sm:text-base text-justify">
+                            Berdasarkan hasil studi pustaka dan pengamatan sederhana, ketika aturan <em>sasi</em> diberlakukan (tutup sasi), biota laut seperti teripang dan lola memperoleh waktu untuk berkembang biak tanpa gangguan. Saat waktu panen tiba (buka sasi), hasil tangkapan masyarakat menjadi lebih melimpah dan berkualitas. Hal ini membuktikan bahwa kearifan lokal sejalan dengan prinsip konservasi modern.
+                        </p>
+                    </div>
+
+                    <div>
+                        <span class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-700 font-sans text-[10px] font-bold rounded mb-1">4. SIMPULAN</span>
+                        <p class="text-sm sm:text-base text-justify">
+                            Kearifan lokal <em>sasi</em> berperan penting dalam menjaga kelestarian ekosistem laut sekaligus meningkatkan kesejahteraan ekonomi masyarakat pesisir secara berkelanjutan. Oleh karena itu, generasi muda perlu terus melestarikan nilai-nilai sasi.
+                        </p>
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-300">
+                        <span class="inline-block px-2 py-0.5 bg-amber-100 text-amber-700 font-sans text-[10px] font-bold rounded mb-1">5. DAFTAR PUSTAKA</span>
+                        <p class="text-xs sm:text-sm pl-4 -indent-4">
+                            Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi. (2023). <em>Cerdas Cergas Berbahasa dan Bersastra Indonesia untuk SMA/SMK Kelas XI</em>. Jakarta: Pusat Perbukuan.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="navigateTo('prompt')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Prompt Efektif
+                    </button>
+                    <button onclick="navigateTo('latihan')" class="px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm flex items-center gap-2 transition">
+                        Mulai Latihan Interaktif <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. LATIHAN INTERAKTIF -->
+        <section id="page-latihan" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                        <i data-lucide="pen-tool" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Latihan Interaktif</h2>
+                        <p class="text-sm text-slate-500">Klik tombol pada setiap soal untuk langsung mengecek jawabanmu!</p>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Latihan 1: Kalimat Efektif -->
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+                        <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">Latihan 1 • Identifikasi Kalimat</span>
+                        <p class="font-semibold text-slate-900 mt-2 mb-4">
+                            Manakah pernyataan berikut yang merupakan <strong>Kalimat Efektif</strong>?
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button onclick="checkLatihan(1, false, 'Salah. Terdapat pemborosan kata (pleonasme) yaitu &quot;sangat&quot; dan &quot;sekali&quot; sekaligus.')" class="text-left p-4 rounded-xl bg-white border border-slate-300 hover:border-brand-500 text-sm transition">
+                                A. Hasil penelitian ini sangat bermanfaat sekali bagi warga sekolah.
+                            </button>
+                            <button onclick="checkLatihan(1, true, 'Benar! Kalimat ini hemat kata, baku, dan memiliki subjek serta predikat yang jelas.')" class="text-left p-4 rounded-xl bg-white border border-slate-300 hover:border-brand-500 text-sm transition">
+                                B. Hasil penelitian ini sangat bermanfaat bagi warga sekolah.
+                            </button>
+                        </div>
+                        <div id="feedback-latihan-1" class="hidden mt-3 p-3 rounded-xl text-sm font-medium"></div>
+                    </div>
+
+                    <!-- Latihan 2: Prompt Efektif -->
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+                        <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Latihan 2 • Identifikasi Prompt AI</span>
+                        <p class="font-semibold text-slate-900 mt-2 mb-4">
+                            Kamu ingin meminta AI membantu memeriksa kesalahan ejaan pada paragraf karyamu. <em>Prompt</em> mana yang paling efektif?
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <button onclick="checkLatihan(2, true, 'Tepat sekali! Prompt ini memiliki peran, tugas spesifik, acuan (EYD V), dan format hasil (tabel).')" class="text-left p-4 rounded-xl bg-white border border-slate-300 hover:border-brand-500 text-sm transition">
+                                A. "Bertindaklah sebagai editor bahasa. Periksa kesalahan ejaan sesuai EYD V pada paragraf berikut dan sajikan perbaikannya dalam bentuk tabel."
+                            </button>
+                            <button onclick="checkLatihan(2, false, 'Kurang efektif. Instruksi terlalu singkat dan tidak jelas standar ejaan serta bentuk perbaikannya.')" class="text-left p-4 rounded-xl bg-white border border-slate-300 hover:border-brand-500 text-sm transition">
+                                B. "Tolong perbaiki tulisan saya ini biar bagus."
+                            </button>
+                        </div>
+                        <div id="feedback-latihan-2" class="hidden mt-3 p-3 rounded-xl text-sm font-medium"></div>
+                    </div>
+
+                    <!-- Latihan 3: Bahasa Baku -->
+                    <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50">
+                        <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Latihan 3 • Kata Baku</span>
+                        <p class="font-semibold text-slate-900 mt-2 mb-4">
+                            Pilih penulisan kata baku yang tepat untuk karya ilmiah:
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="checkLatihan(3, false, 'Belum tepat. Menurut KBBI, bentuk bakunya adalah &quot;analisis&quot;.')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-brand-500 text-sm font-medium transition">Analisa</button>
+                            <button onclick="checkLatihan(3, true, 'Benar! &quot;Analisis&quot; adalah kata baku sesuai KBBI.')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-brand-500 text-sm font-medium transition">Analisis</button>
+                            <button onclick="checkLatihan(3, false, 'Belum tepat. Menurut KBBI, bentuk bakunya adalah &quot;hipotesis&quot;.')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-brand-500 text-sm font-medium transition">Hipotesa</button>
+                            <button onclick="checkLatihan(3, false, 'Belum tepat. Menurut KBBI, bentuk bakunya adalah &quot;praktik&quot;.')" class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 hover:border-brand-500 text-sm font-medium transition">Praktek</button>
+                        </div>
+                        <div id="feedback-latihan-3" class="hidden mt-3 p-3 rounded-xl text-sm font-medium"></div>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-between items-center pt-4 border-t border-slate-100">
+                    <button onclick="navigateTo('contoh')" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Contoh Karya Ilmiah
+                    </button>
+                    <button onclick="navigateTo('kuis')" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm flex items-center gap-2 shadow-md transition">
+                        <i data-lucide="award" class="w-4 h-4"></i> Lanjut ke Kuis & Evaluasi
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9, 10, 11, 12. KUIS PILIHAN GANDA, EVALUASI, UMPAN BALIK OTOMATIS & SKOR -->
+        <section id="page-kuis" class="page-section">
+            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-sm border border-slate-200">
+                
+                <!-- Header Kuis -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-display text-2xl font-bold text-slate-900">Kuis & Evaluasi Akhir</h2>
+                            <p class="text-sm text-slate-500">10 Soal Pilihan Ganda • Nilai & Umpan Balik Otomatis</p>
+                        </div>
+                    </div>
+                    <div id="quiz-progress-badge" class="hidden px-4 py-1.5 rounded-full bg-brand-50 text-brand-700 font-bold text-sm border border-brand-200">
+                        Soal <span id="current-q-num">1</span> / 10
+                    </div>
+                </div>
+
+                <!-- Tampilan Awal Input Nama -->
+                <div id="quiz-start-screen" class="text-center max-w-lg mx-auto py-6">
+                    <div class="w-20 h-20 rounded-full bg-brand-50 text-brand-600 flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="clipboard-check" class="w-10 h-10"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-2">Siap Menguji Pemahamanmu?</h3>
+                    <p class="text-sm text-slate-600 mb-6">Masukkan nama lengkap dan kelasmu untuk memulai evaluasi pembelajaran Karya Ilmiah.</p>
+                    
+                    <div class="space-y-4 text-left mb-6">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
+                            <input type="text" id="student-name" placeholder="Contoh: Budi Santoso" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kelas</label>
+                            <select id="student-class" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none text-sm bg-white">
+                                <option value="XI MIPA 1">XI MIPA 1</option>
+                                <option value="XI MIPA 2">XI MIPA 2</option>
+                                <option value="XI IPS 1">XI IPS 1</option>
+                                <option value="XI IPS 2">XI IPS 2</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="start-error" class="hidden mb-4 text-sm text-rose-600 font-medium">Silakan masukkan nama lengkapmu terlebih dahulu!</div>
+                    <button onclick="startQuiz()" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-lg transition">
+                        Mulai Kuis Sekarang
+                    </button>
+                </div>
+
+                <!-- Area Soal Kuis -->
+                <div id="quiz-question-screen" class="hidden max-w-3xl mx-auto">
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-100 rounded-full h-2.5 mb-6">
+                        <div id="quiz-progress-bar" class="bg-brand-600 h-2.5 rounded-full transition-all duration-300" style="width: 10%;"></div>
+                    </div>
+
+                    <h3 id="question-text" class="text-base sm:text-lg font-bold text-slate-900 mb-5 leading-relaxed"></h3>
+
+                    <div id="options-container" class="space-y-3 mb-6"></div>
+
+                    <!-- Umpan Balik Otomatis -->
+                    <div id="quiz-feedback" class="hidden p-4 rounded-2xl mb-6 text-sm leading-relaxed"></div>
+
+                    <div class="flex justify-end">
+                        <button id="next-q-btn" onclick="nextQuestion()" class="hidden px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm flex items-center gap-2 transition">
+                            Soal Selanjutnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tampilan Skor & Hasil Evaluasi -->
+                <div id="quiz-result-screen" class="hidden max-w-2xl mx-auto text-center py-4">
+                    <div id="result-icon-bg" class="w-24 h-24 rounded-full mx-auto flex items-center justify-center mb-4 shadow-md">
+                        <i id="result-icon" data-lucide="trophy" class="w-12 h-12 text-white"></i>
+                    </div>
+                    <h3 class="font-display text-2xl font-bold text-slate-900 mb-1">Evaluasi Selesai!</h3>
+                    <p id="result-student-info" class="text-sm text-slate-600 mb-6"></p>
+
+                    <div class="bg-slate-50 rounded-3xl p-6 border border-slate-200 mb-6">
+                        <p class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1">Skor Akhir Kamu</p>
+                        <div class="text-5xl sm:text-6xl font-display font-extrabold text-brand-700 mb-2" id="final-score">0</div>
+                        <p id="result-predicate" class="text-base font-bold"></p>
+                        <p id="result-message" class="text-sm text-slate-600 mt-2"></p>
+                        
+                        <div class="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-slate-200">
+                            <div class="p-3 bg-emerald-50 rounded-2xl border border-emerald-100">
+                                <span class="block text-xs text-emerald-700 font-semibold">Jawaban Benar</span>
+                                <span id="correct-count" class="text-2xl font-bold text-emerald-800">0</span>
+                            </div>
+                            <div class="p-3 bg-rose-50 rounded-2xl border border-rose-100">
+                                <span class="block text-xs text-rose-700 font-semibold">Jawaban Salah</span>
+                                <span id="wrong-count" class="text-2xl font-bold text-rose-800">0</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <button onclick="resetQuiz()" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm flex items-center gap-2 transition">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Ulangi Kuis
+                        </button>
+                        <button onclick="navigateTo('home')" class="px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm flex items-center gap-2 transition">
+                            <i data-lucide="home" class="w-4 h-4"></i> Kembali ke Beranda
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
+            <p class="text-xs text-slate-500">
+                &copy; 2026 <strong>SMA Negeri 29 Maluku Tengah</strong>. Media Pembelajaran Bahasa Indonesia Kelas XI.
+            </p>
+            <p class="text-xs text-slate-400">
+                Topik: Karya Ilmiah • Dikembangkan dengan penuh semangat pendidikan.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Script Interaktivitas -->
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Navigasi Antar Halaman
+        function navigateTo(pageId) {
+            // Sembunyikan semua halaman
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            // Tampilkan halaman tujuan
+            const target = document.getElementById('page-' + pageId);
+            if (target) {
+                target.classList.add('active');
+            }
+            // Perbarui status aktif tombol navbar desktop
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.target === pageId) {
+                    if (pageId !== 'kuis') {
+                        btn.classList.add('bg-brand-50', 'text-brand-600');
+                    }
+                } else {
+                    if (btn.dataset.target !== 'kuis') {
+                        btn.classList.remove('bg-brand-50', 'text-brand-600');
+                    }
+                }
+            });
+            // Scroll ke atas
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Toggle Menu Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Tab Materi Utama
+        function switchMateriTab(tabId) {
+            document.querySelectorAll('.materi-tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.materi-tab-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-600', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            const activeBtn = document.getElementById('btn-' + tabId);
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+            activeBtn.classList.add('bg-brand-600', 'text-white');
+        }
+
+        // Logika Latihan Interaktif
+        function checkLatihan(num, isCorrect, message) {
+            const box = document.getElementById('feedback-latihan-' + num);
+            box.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-800', 'border-emerald-300', 'bg-rose-100', 'text-rose-800', 'border-rose-300');
+            box.classList.add('border');
+            if (isCorrect) {
+                box.classList.add('bg-emerald-100', 'text-emerald-800', 'border-emerald-300');
+                box.innerHTML = '✅ ' + message;
+            } else {
+                box.classList.add('bg-rose-100', 'text-rose-800', 'border-rose-300');
+                box.innerHTML = '❌ ' + message;
+            }
+        }
+
+        // Bank Soal Kuis Pilihan Ganda (10 Soal)
+        const quizQuestions = [
+            {
+                q: "Tulisan yang disusun berdasarkan hasil pengamatan atau penelitian yang bersifat faktual, objektif, dan sistematis disebut...",
+                options: ["Cerpen", "Karya Ilmiah", "Teks Anekdot", "Puisi Modern"],
+                answer: 1,
+                explanation: "Karya ilmiah adalah tulisan yang memaparkan hasil penelitian/pengamatan secara objektif, logis, dan sistematis menggunakan bahasa baku."
+            },
+            {
+                q: "Manakah yang termasuk ciri utama karya ilmiah?",
+                options: ["Bersifat subjektif dan imajinatif", "Menggunakan bahasa gaul", "Objektif, logis, dan sistematis", "Mengandung banyak majas kiasan"],
+                answer: 2,
+                explanation: "Karya ilmiah harus objektif (berdasar fakta), logis (masuk akal), dan sistematis (runtut)."
+            },
+            {
+                q: "Bagian karya ilmiah yang berisi latar belakang, rumusan masalah, tujuan, dan manfaat penelitian adalah...",
+                options: ["Pembahasan", "Pendahuluan", "Daftar Pustaka", "Simpulan"],
+                answer: 1,
+                explanation: "Pendahuluan merupakan bagian awal yang mengantarkan pembaca pada masalah penelitian."
+            },
+            {
+                q: "Manakah kalimat berikut yang merupakan kalimat efektif?",
+                options: [
+                    "Para siswa-siswa sedang membaca buku di perpustakaan.",
+                    "Bagi semua peserta harap mengisi daftar hadir.",
+                    "Semua peserta harap mengisi daftar hadir.",
+                    "Waktu dan tempat kami persilakan."
+                ],
+                answer: 2,
+                explanation: "Kalimat 'Semua peserta harap mengisi daftar hadir' memiliki subjek yang jelas dan hemat kata."
+            },
+            {
+                q: "Kata baku yang tepat untuk digunakan dalam karya ilmiah sesuai KBBI adalah...",
+                options: ["Analisa", "Praktek", "Kwalitas", "Analisis"],
+                answer: 3,
+                explanation: "Menurut KBBI, bentuk baku dari kata serapan tersebut adalah 'analisis', 'praktik', dan 'kualitas'."
+            },
+            {
+                q: "Dalam karya ilmiah, kata ganti orang pertama seperti 'saya' atau 'aku' sebaiknya dihindari. Hal ini menunjukkan sifat bahasa karya ilmiah yang...",
+                options: ["Denotatif", "Impersonal", "Ambigu", "Konotatif"],
+                answer: 1,
+                explanation: "Impersonal berarti tidak menonjolkan pribadi penulis; biasanya diganti dengan 'penulis' atau kalimat pasif."
+            },
+            {
+                q: "Makna kata yang sebenarnya atau lugas (bukan kiasan) dalam karya ilmiah disebut makna...",
+                options: ["Konotatif", "Denotatif", "Metaforis", "Figuratif"],
+                answer: 1,
+                explanation: "Makna denotatif adalah makna objektif/sebenarnya sehingga tidak menimbulkan salah tafsir."
+            },
+            {
+                q: "Manakah contoh prompt AI yang paling efektif untuk membantu menyusun kerangka karya ilmiah?",
+                options: [
+                    "Buatkan karya ilmiah tentang laut.",
+                    "Kasih tugas sekolah Bahasa Indonesia.",
+                    "Bertindaklah sebagai guru Bahasa Indonesia. Buatkan kerangka karya ilmiah bertema tradisi sasi di Maluku Tengah untuk siswa kelas XI SMA.",
+                    "Tulis sesuatu yang bagus."
+                ],
+                answer: 2,
+                explanation: "Prompt efektif memiliki komponen Peran, Tugas yang spesifik, dan Konteks yang jelas."
+            },
+            {
+                q: "Bagian akhir karya ilmiah yang memuat sumber-sumber buku atau jurnal yang dikutip oleh penulis disebut...",
+                options: ["Metodologi", "Simpulan", "Daftar Pustaka", "Latar Belakang"],
+                answer: 2,
+                explanation: "Daftar pustaka wajib dicantumkan untuk menghargai karya orang lain dan menghindari plagiarisme."
+            },
+            {
+                q: "Sikap etis dalam menggunakan kecerdasan buatan (AI) untuk menulis karya ilmiah adalah...",
+                options: [
+                    "Menyalin seluruh hasil AI tanpa membaca ulang",
+                    "Menggunakan AI sebagai asisten diskusi ide dan penyunting bahasa",
+                    "Menghapus daftar pustaka asli",
+                    "Menyuruh AI mengerjakan seluruh tugas tanpa belajar"
+                ],
+                answer: 1,
+                explanation: "AI seharusnya menjadi alat bantu berpikir, mencari referensi, dan menyunting, bukan menggantikan proses belajar."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let studentName = "";
+        let studentClass = "";
+
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            if (!nameInput) {
+                document.getElementById('start-error').classList.remove('hidden');
+                return;
+            }
+            document.getElementById('start-error').classList.add('hidden');
+            studentName = nameInput;
+            studentClass = document.getElementById('student-class').value;
+
+            currentQuestionIndex = 0;
+            score = 0;
+            correctCount = 0;
+            wrongCount = 0;
+
+            document.getElementById('quiz-start-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-question-screen').classList.remove('hidden');
+            document.getElementById('quiz-progress-badge').classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = quizQuestions[currentQuestionIndex];
+            document.getElementById('current-q-num').innerText = currentQuestionIndex + 1;
+            document.getElementById('quiz-progress-bar').style.width = ((currentQuestionIndex + 1) / quizQuestions.length * 100) + '%';
+            document.getElementById('question-text').innerText = `${currentQuestionIndex + 1}. ${q.q}`;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full text-left p-4 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-brand-50 hover:border-brand-400 transition flex items-start gap-3 text-sm sm:text-base';
+                btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 flex items-center justify-center shrink-0 text-xs">${letters[idx]}</span><span>${opt}</span>`;
+                btn.onclick = () => selectAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('next-q-btn').classList.add('hidden');
+        }
+
+        function selectAnswer(selectedIdx, selectedBtn) {
+            const q = quizQuestions[currentQuestionIndex];
+            const allBtns = document.querySelectorAll('.option-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            const feedback = document.getElementById('quiz-feedback');
+            feedback.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-rose-50', 'text-rose-800', 'border-rose-200');
+            feedback.classList.add('border');
+
+            if (selectedIdx === q.answer) {
+                score += 10;
+                correctCount++;
+                selectedBtn.classList.remove('bg-slate-50', 'border-slate-200');
+                selectedBtn.classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-semibold');
+                feedback.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+                feedback.innerHTML = `<strong>✅ Jawaban Benar!</strong><br>${q.explanation}`;
+            } else {
+                wrongCount++;
+                selectedBtn.classList.remove('bg-slate-50', 'border-slate-200');
+                selectedBtn.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                // Sorot jawaban benar
+                allBtns[q.answer].classList.remove('bg-slate-50', 'border-slate-200');
+                allBtns[q.answer].classList.add('bg-emerald-100', 'border-emerald-500', 'text-emerald-900', 'font-semibold');
+
+                feedback.classList.add('bg-rose-50', 'text-rose-800', 'border-rose-200');
+                feedback.innerHTML = `<strong>❌ Kurang Tepat.</strong><br>${q.explanation}`;
+            }
+
+            const nextBtn = document.getElementById('next-q-btn');
+            if (currentQuestionIndex === quizQuestions.length - 1) {
+                nextBtn.innerHTML = 'Lihat Skor Akhir <i data-lucide="award" class="w-4 h-4"></i>';
+            } else {
+                nextBtn.innerHTML = 'Soal Selanjutnya <i data-lucide="arrow-right" class="w-4 h-4"></i>';
+            }
+            nextBtn.classList.remove('hidden');
+            lucide.createIcons();
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < quizQuestions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz-question-screen').classList.add('hidden');
+            document.getElementById('quiz-progress-badge').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+            document.getElementById('result-student-info').innerText = `${studentName} • Kelas ${studentClass}`;
+            document.getElementById('final-score').innerText = score;
+            document.getElementById('correct-count').innerText = correctCount;
+            document.getElementById('wrong-count').innerText = wrongCount;
+
+            const iconBg = document.getElementById('result-icon-bg');
+            const predicate = document.getElementById('result-predicate');
+            const message = document.getElementById('result-message');
+
+            if (score >= 90) {
+                iconBg.className = 'w-24 h-24 rounded-full mx-auto flex items-center justify-center mb-4 shadow-md bg-gradient-to-br from-emerald-500 to-teal-600';
+                predicate.innerText = 'Sangat Baik (Predikat A)';
+                predicate.className = 'text-base font-bold text-emerald-600';
+                message.innerText = 'Luar biasa! Kamu sudah sangat memahami konsep karya ilmiah, kalimat efektif, dan penggunaan prompt AI.';
+            } else if (score >= 75) {
+                iconBg.className = 'w-24 h-24 rounded-full mx-auto flex items-center justify-center mb-4 shadow-md bg-gradient-to-br from-blue-500 to-indigo-600';
+                predicate.innerText = 'Baik (Predikat B)';
+                predicate.className = 'text-base font-bold text-blue-600';
+                message.innerText = 'Bagus sekali! Kamu sudah menguasai sebagian besar materi. Sedikit lagi menuju sempurna.';
+            } else {
+                iconBg.className = 'w-24 h-24 rounded-full mx-auto flex items-center justify-center mb-4 shadow-md bg-gradient-to-br from-amber-500 to-orange-600';
+                predicate.innerText = 'Perlu Ditingkatkan (Predikat C)';
+                predicate.className = 'text-base font-bold text-amber-600';
+                message.innerText = 'Jangan berkecil hati! Silakan pelajari kembali materi yang tersedia, lalu coba ulangi kuisnya.';
+            }
+            lucide.createIcons();
+        }
+
+        function resetQuiz() {
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            document.getElementById('quiz-start-screen').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
