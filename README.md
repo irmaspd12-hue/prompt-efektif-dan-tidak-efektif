@@ -1,0 +1,1 @@
+# prompt-efektif-dan-tidak-efektif
